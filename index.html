@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Ticaret Hesap Blokesi ve Hakediş İadesi Süreç Analizi | Hukuki Bilgi Aracı</title>
+  <meta name="description" content="Kapatılan veya askıya alınan e-ticaret satıcı hesaplarındaki bloke edilmiş hakediş bakiyeleri için 6563 sayılı Kanun, TBK m. 20-25 ve HMK m. 389 kapsamında ücretsiz hukuki süreç değerlendirme aracı." />
+  <meta name="keywords" content="e-ticaret hesap kapatma, satıcı bakiyesi blokesi, pazaryeri hakediş iadesi, 6563 sayılı kanun ek madde 2, ihtiyati tedbir, e-ihracat hesap askıya alma" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Google Zengin Sonuçlar İçin Yapılandırılmış Veri (Schema.org) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "E-Ticaret Hesap Blokesi ve Hakediş İadesi Süreç Analiz Aracı",
+        "applicationCategory": "LegalService",
+        "operatingSystem": "All",
+        "description": "Askıya alınan veya kapatılan pazaryeri satıcı hesaplarında dondurulan hakediş bakiyelerine ilişkin mevzuat ve usul yol haritası oluşturan bilgilendirme aracı.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "TRY"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Pazaryeri satıcı hesabını gerekçesiz kapatıp içerideki parayı süresiz tutabilir mi?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun Ek Madde 2 uyarınca aracı hizmet sağlayıcıların nesnel ve somut gerekçe sunmadan satıcının faaliyetini askıya alması veya hakediş ödemelerini geciktirmesi haksız ticari uygulama niteliğindedir. Standart sözleşmelerdeki süresiz el koyma hükümleri TBK m. 20-25 genel işlem koşulları denetimine tabidir."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Bloke edilen e-ticaret bakiyesi için dava açmadan önce tedbir istenebilir mi?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Ticari alacak davalarında zorunlu arabuluculuk dava şartı bulunmakla birlikte, HMK m. 389 ve devamı uyarınca arabuluculuk başvurusundan önce veya eş zamanlı olarak görevli mahkemeden içerideki bakiye üzerine ihtiyati tedbir veya ihtiyati haciz talep edilebilir."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Hesap kapatıldığında hangi delillerin acilen kayıt altına alınması gerekir?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Satıcı paneline erişim tamamen kesilmeden önce bakiye özet ekranı, teslimatı tamamlanan siparişlerin kargo teslim kayıtları, kesilen e-faturalar ve platform destek birimiyle yapılan yazışmaların noter e-tespit veya HMK m. 400 kapsamında mahkeme kanalıyla delil tespiti yaptırılarak korunması gerekir."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #1e293b;
+      --accent: #0f4c81;
+      --accent-light: #eff6ff;
+      --warn-bg: #fefce8;
+      --warn-border: #fde047;
+      --warn-text: #854d0e;
+      --radius: 10px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-light);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--primary);
+      line-height: 1.3;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 32px;
+      margin-bottom: 24px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    @media (max-width: 680px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+      header, .card {
+        padding: 20px;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--primary);
+    }
+
+    select, input[type="number"] {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 15px;
+      color: var(--text);
+      background: #fff;
+      transition: border-color 0.15s ease;
+    }
+
+    select:focus, input[type="number"]:focus {
+      outline: none;
+      border-color: var(--accent);
+    }
+
+    .hint {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .btn-primary {
+      margin-top: 22px;
+      width: 100%;
+      padding: 14px 20px;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background: #0f172a;
+    }
+
+    #result-section {
+      display: none;
+      border-left: 4px solid var(--accent);
+    }
+
+    .result-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .result-header h2 {
+      font-size: 19px;
+      color: var(--primary);
+    }
+
+    .btn-outline {
+      padding: 8px 14px;
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover {
+      background: var(--bg);
+    }
+
+    .summary-boxes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 680px) {
+      .summary-boxes {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .roadmap-block {
+      margin-bottom: 20px;
+    }
+
+    .roadmap-block h3 {
+      font-size: 16px;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .roadmap-block ul {
+      padding-left: 20px;
+      color: var(--text);
+      font-size: 14.5px;
+    }
+
+    .roadmap-block li {
+      margin-bottom: 8px;
+    }
+
+    .notice-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-top: 18px;
+    }
+
+    .faq-section h2 {
+      font-size: 18px;
+      margin-bottom: 16px;
+      color: var(--primary);
+    }
+
+    details {
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+
+    details:last-child {
+      border-bottom: none;
+    }
+
+    summary {
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      color: var(--primary);
+    }
+
+    details p {
+      margin-top: 10px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    footer {
+      text-align: center;
+      font-size: 13px;
+      color: var(--muted);
+      padding: 16px 8px 32px;
+      border-top: 1px solid var(--border);
+    }
+
+    footer strong {
+      color: var(--primary);
+    }
+
+    @media print {
+      body {
+        background: #fff;
+        padding: 0;
+      }
+      #input-card, .faq-section, .btn-outline, .btn-primary {
+        display: none !important;
+      }
+      #result-section {
+        display: block !important;
+        border: none;
+        padding: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">Hukuki Bilgilendirme ve Süreç Analizi</span>
+      <h1>E-Ticaret Hesap Blokesi ve Hakediş İadesi Süreç Kontrolü</h1>
+      <p>
+        Askıya alınan veya kapatılan pazaryeri satıcı hesaplarında dondurulan hakediş bakiyeleri için uygulanabilir mevzuat dayanaklarını, görevli yargı yolunu ve delil koruma adımlarını belirleyin.
+      </p>
+    </header>
+
+    <section class="card" id="input-card">
+      <div class="grid">
+        <div class="form-group">
+          <label for="platformType">Platform / Aracı Kuruluş Türü</label>
+          <select id="platformType">
+            <option value="tr_marketplace">Türkiye Merkezli Pazaryeri (Trendyol, Hepsiburada vb.)</option>
+            <option value="global_marketplace">Yurt Dışı Merkezli Platform (Amazon, Etsy, Shopify vb.)</option>
+            <option value="payment_gateway">Ödeme Kuruluşu / Sanal POS (iyzico, PayTR, Stripe vb.)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="sellerStatus">Satıcı Hukuki Statüsü</label>
+          <select id="sellerStatus">
+            <option value="merchant">Şirket (Limited / Anonim / Şahıs Şirketi - Tacir)</option>
+            <option value="individual">Bireysel Satıcı (Tacir Sıfatı Olmayan)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="frozenAmount">Bloke Edilen Net Hakediş Tutarı (TL Karşılığı)</label>
+          <input type="number" id="frozenAmount" min="1000" step="500" value="150000" />
+          <span class="hint">Döviz cinsinden bakiyeler için güncel TL karşılığını giriniz.</span>
+        </div>
+
+        <div class="form-group">
+          <label for="suspensionDuration">Bloke / Askıya Alma Süresi</label>
+          <select id="suspensionDuration">
+            <option value="short">0 – 7 Gün</option>
+            <option value="medium" selected>8 – 30 Gün</option>
+            <option value="long">30 Günden Fazla</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="reasonType">Platformun Bildirim ve Gerekçe Durumu</label>
+          <select id="reasonType">
+            <option value="none">Hiçbir yazılı gerekçe sunulmadı</option>
+            <option value="generic" selected>Otomatik / Soyut şablon bildirim ("politika ihlali" vb.)</option>
+            <option value="specific">Somut belgeye dayalı spesifik ihlal iddiası</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="disputeStatus">Bekleyen İade / Ters İbraz (Chargeback) Durumu</label>
+          <select id="disputeStatus">
+            <option value="clean" selected>Teslimatlar tamamlandı, bekleyen iade/chargeback yok</option>
+            <option value="partial">Kısmi iade veya inceleme süreci mevcut</option>
+          </select>
+        </div>
+      </div>
+
+      <button type="button" class="btn-primary" onclick="analyzeCase()">
+        Hukuki Süreç Haritasını Oluştur
+      </button>
+    </section>
+
+    <section class="card" id="result-section">
+      <div class="result-header">
+        <h2>Değerlendirme Özeti ve Usul Yol Haritası</h2>
+        <button type="button" class="btn-outline" onclick="window.print()">Özeti Yazdır / PDF Kaydet</button>
+      </div>
+
+      <div class="summary-boxes">
+        <div class="stat-box">
+          <div class="stat-label">Görevli Yargı Yolu</div>
+          <div class="stat-value" id="out-court">-</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">Dava Şartı Durumu</div>
+          <div class="stat-value" id="out-mediation">-</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">6 Aylık Yaklaşık Temerrüt Faizi Etkisi*</div>
+          <div class="stat-value" id="out-interest">-</div>
+        </div>
+      </div>
+
+      <div class="roadmap-block">
+        <h3>1. Uygulanabilir Temel Mevzuat Dayanakları</h3>
+        <ul id="out-laws"></ul>
+      </div>
+
+      <div class="roadmap-block">
+        <h3>2. İlk 48–72 Saatte Yapılması Gereken Usuli İşlemler</h3>
+        <ul id="out-actions"></ul>
+      </div>
+
+      <div class="roadmap-block">
+        <h3>3. Dosyada Hazır Bulundurulması Gereken Temel Deliller</h3>
+        <ul id="out-evidence"></ul>
+      </div>
+
+      <div class="notice-box" id="out-note"></div>
+    </section>
+
+    <section class="card faq-section">
+      <h2>Sıkça Sorulan Hukuki Sorular</h2>
+      <details>
+        <summary>Pazaryeri satıcı hesabını gerekçesiz kapatıp içerideki parayı süresiz tutabilir mi?</summary>
+        <p>
+          6563 sayılı Elektronik Ticaretin Düzenlenmesi Hakkında Kanun Ek Madde 2 uyarınca aracı hizmet sağlayıcıların nesnel ve somut gerekçe sunmadan satıcının ticari faaliyetini kısıtlaması veya hakediş ödemelerini geciktirmesi haksız ticari uygulama niteliğindedir. Standart sözleşmelerde yer alan tek taraflı ve süresiz el koyma hükümleri 6098 sayılı TBK m. 20–25 kapsamında genel işlem koşulları denetimine tabidir.
+        </p>
+      </details>
+      <details>
+        <summary>Bloke edilen e-ticaret bakiyesi için dava açmadan önce mahkemeden tedbir istenebilir mi?</summary>
+        <p>
+          Ticari alacak ve tazminat davalarında TTK m. 5/A uyarınca zorunlu arabuluculuk dava şartı bulunmakla birlikte, 6100 sayılı HMK m. 389 ve devamı uyarınca arabuluculuk sürecinden önce veya eş zamanlı olarak görevli mahkemeden içerideki bakiye üzerine ihtiyati tedbir ya da ihtiyati haciz talep edilebilir.
+        </p>
+      </details>
+      <details>
+        <summary>Yurt dışı merkezli platformlarda (Amazon, Etsy vb.) muhatap kimdir?</summary>
+        <p>
+          Platformun sözleşmedeki tüzel kişi merkezine İngilizce resmî bildirim ve delil muhafaza (Litigation Hold) ihtarı yöneltilirken, platformun Türkiye’de temsilciliği veya ödeme kuruluşları nezdinde alacakları bulunuyorsa Türk mahkemeleri nezdinde delil tespiti ve tedbir mekanizmaları değerlendirilebilir.
+        </p>
+      </details>
+    </section>
+
+    <footer>
+      <p>
+        Bu araç 1136 sayılı Avukatlık Kanunu ve TBB Reklam Yasağı Yönetmeliği kapsamında yalnızca kamuyu bilgilendirme amacıyla hazırlanmıştır; somut olay bakımından bağlayıcı hukuki mütalaa teşkil etmez.
+      </p>
+      <p style="margin-top: 8px;">
+        <strong>Av. İbrahim Bulut</strong> | İzmir Barosu — Bayraklı / İzmir | İletişim: [E-posta / Telefon Bilginiz]
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    function formatCurrency(num) {
+      return new Intl.NumberFormat("tr-TR", {
+        style: "currency",
+        currency: "TRY",
+        maximumFractionDigits: 0
+      }).format(num);
+    }
+
+    function analyzeCase() {
+      const platform = document.getElementById("platformType").value;
+      const status = document.getElementById("sellerStatus").value;
+      const amount = Math.max(0, Number(document.getElementById("frozenAmount").value) || 0);
+      const duration = document.getElementById("suspensionDuration").value;
+      const reason = document.getElementById("reasonType").value;
+      const dispute = document.getElementById("disputeStatus").value;
+
+      // 1. Görevli Mahkeme ve Arabuluculuk Tespiti
+      const courtEl = document.getElementById("out-court");
+      const medEl = document.getElementById("out-mediation");
+      if (status === "merchant") {
+        courtEl.textContent = "Asliye Ticaret Mahkemesi";
+        medEl.textContent = "Zorunlu Ticari Arabuluculuk (TTK m. 5/A)";
+      } else {
+        courtEl.textContent = "Asliye Hukuk / Tüketici Mahkemesi";
+        medEl.textContent = "Uyuşmazlık Niteliğine Göre Değişir";
+      }
+
+      // 2. Yaklaşık 6 Aylık Temerrüt Faizi Göstergesi (Bilgilendirme Amaçlı)
+      const annualRate = status === "merchant" ? 0.48 : 0.24;
+      const sixMonthInterest = amount * (annualRate / 2);
+      document.getElementById("out-interest").textContent = "~" + formatCurrency(sixMonthInterest);
+
+      // 3. Mevzuat Dayanakları
+      const laws = [];
+      if (platform === "tr_marketplace") {
+        laws.push("<strong>6563 Sayılı Elektronik Ticaret Kanunu Ek Madde 2:</strong> Aracı hizmet sağlayıcının somut ve nesnel gerekçe olmaksızın satıcı faaliyetini askıya alması ve hakediş ödemelerini geciktirmesi haksız ticari uygulamadır.");
+      } else if (platform === "global_marketplace") {
+        laws.push("<strong>Sınır Ötesi Platform Şeffaflık Kuralları (AB P2B Tüzüğü m. 4 & DSA m. 17/20) ve Türk Milletlerarası Özel Hukuk İlkeleri:</strong> Otomatik moderasyon kararlarına karşı kalıcı veri saklayıcısı üzerinde somut gerekçe ve insan incelemesi zorunluluğu.");
+      } else {
+        laws.push("<strong>6493 Sayılı Ödeme ve Menkul Kıymet Mutabakat Sistemleri Kanunu ve TCMB Düzenlemeleri:</strong> Ödeme kuruluşunun haklı ve belgeli bir hukuki sebep olmaksızın üye işyeri hakedişini süresiz bloke etmesi sözleşmeye ve ödeme hizmetleri mevzuatına aykırıdır.");
+      }
+
+      laws.push("<strong>6098 Sayılı TBK m. 20–25 (Genel İşlem Koşulları Denetimi):</strong> Platform kullanım koşullarında yer alan ve satıcı bakiyesine tek taraflı, süresiz el koyma yetkisi tanıyan standart hükümler yazılmamış sayılma ve içerik denetimine tabidir.");
+      laws.push("<strong>TBK m. 77 ve m. 112 (Sebepsiz Zenginleşme ve Borca Aykırılık):</strong> Teslimatı tamamlanmış siparişlerden doğan kesinleşmiş alacağın hukuki dayanaktan yoksun alıkonulması temerrüt faizi ve tazminat sorumluluğu doğurur.");
+
+      if (status === "merchant") {
+        laws.push("<strong>6102 Sayılı TTK m. 54–55 (Haksız Rekabet):</strong> Pazar gücünün kötüye kullanılarak işletme sermayesinin dondurulması haksız rekabet hükümleri kapsamında değerlendirilir.");
+      }
+
+      // 4. Usuli Hamleler
+      const actions = [];
+      actions.push("<strong>Delillerin Acil Korunması (HMK m. 400 / Noter E-Tespit):</strong> Satıcı paneline erişim tamamen kapatılmadan önce bakiye tutarı, teslimat onayları ve destek yazışmaları resmî tespitle kayıt altına alınmalıdır.");
+
+      if (platform === "global_marketplace") {
+        actions.push("<strong>Çift Dilli (TR/EN) İhtar ve Litigation Hold Bildirimi:</strong> Standart destek biletleri yerine platformun yurt dışı merkez hukuk birimine delil muhafaza uyarısı içeren resmî ihtar iletilmeli, Türkiye temsilciliğine KEP/noter kanalıyla tebligat yapılmalıdır.");
+      } else {
+        actions.push("<strong>KEP / Noter Kanalıyla Kesin Süreli İhtarname:</strong> Platformun hukuk birimine 5–7 iş günlük kesin ödeme süresi tanıyan ve temerrüt oluşturan resmî ihtarname gönderilmelidir.");
+      }
+
+      if (dispute === "clean" && (reason === "none" || reason === "generic")) {
+        actions.push("<strong>İhtiyati Tedbir / İhtiyati Haciz Başvurusu (HMK m. 389 / İİK m. 257):</strong> Bekleyen iade veya chargeback bulunmadığı ve gerekçe sunulmadığı için, arabuluculuk süreci beklenmeksizin mahkemeden bloke tutar üzerinde ihtiyati tedbir talep edilmesi değerlendirilmelidir.");
+      } else {
+        actions.push("<strong>Kısmi İade / İtiraz Ayrıştırması:</strong> İnceleme altındaki sipariş tutarı ayrıştırılarak, ihtilafsız kalan bakiye kısmının derhâl serbest bırakılması talep edilmelidir.");
+      }
+
+      if (duration === "long") {
+        actions.push("<strong>İdari Şikayet Başvurusu:</strong> 30 günü aşan gerekçesiz blokelerde T.C. Ticaret Bakanlığı nezdinde 6563 sayılı Kanun kapsamında idari denetim başvurusu yapılabilir.");
+      }
+
+      // 5. Delil Listesi
+      const evidence = [
+        "Satıcı paneli güncel bakiye ve hakediş kesinti dökümü ekran görüntüleri",
+        "Teslimatı tamamlanan siparişlere ait kargo teslim tutanakları ve alıcı onay kayıtları",
+        "İlgili satışlara ait düzenlenmiş e-Faturalar ve tedarikçi alış faturaları",
+        "Platform destek birimi ile yapılan tüm yazışmalar ve otomatik kapatma bildirim metni"
+      ];
+
+      document.getElementById("out-laws").innerHTML = laws.map(item => `<li>${item}</li>`).join("");
+      document.getElementById("out-actions").innerHTML = actions.map(item => `<li>${item}</li>`).join("");
+      document.getElementById("out-evidence").innerHTML = evidence.map(item => `<li>${item}</li>`).join("");
+
+      document.getElementById("out-note").innerHTML =
+        "*Hesaplanan faiz tutarı, bilgilendirme amacıyla yıllık referans oranlar üzerinden gösterilen yaklaşık projeksiyondur; kesin tutar TCMB güncellemelerine ve temerrüt tarihine göre değişir. Her dosya kendi sözleşme hükümleri ve somut belgeleri çerçevesinde ayrıca değerlendirilmelidir.";
+
+      const resultSection = document.getElementById("result-section");
+      resultSection.style.display = "block";
+      resultSection.scrollIntoView({ behavior: "smooth" });
+    }
+  </script>
+</body>
+</html>
